@@ -1,0 +1,31 @@
+[
+  {
+    "file": "OrangeFox-R12.0-25.11.26.img",
+    "size": 18284544,
+    "sha256": "3f7afe865d44ad0349025844e4e7410d6f49391b5faa001c88e4776d47633307",
+    "sha256_matches_xda": true
+  },
+  {
+    "file": "lineage-19.1-mocha-20261125.zip",
+    "size": 544253860,
+    "sha256": "e0e5808cacef16849b68f652decf645cbaf98fbdbb5d765c3c30da58f3397ec0",
+    "zip_crc_ok": true,
+    "has_updater_script": true,
+    "sample_entries": [
+      "META-INF/com/android/metadata",
+      "META-INF/com/android/metadata.pb",
+      "system.new.dat.br",
+      "system.patch.dat",
+      "META-INF/com/google/android/update-binary",
+      "META-INF/com/google/android/updater-script",
+      "boot.img",
+      "install/bin/backuptool.functions",
+      "install/bin/backuptool.sh",
+      "install/firmware-update/bootloader-miui-V9.2.4.0.blob",
+      "install/firmware-update/tos-psci-0.2.img",
+      "recovery.img",
+      "system.transfer.list",
+      "META-INF/com/android/otacert"
+    ]
+  }
+]
