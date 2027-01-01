@@ -1,0 +1,1 @@
+User Windows local download and SHA256 verification completed. Clean up temporary release.
