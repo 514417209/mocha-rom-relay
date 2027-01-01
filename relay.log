@@ -1,19 +1,18 @@
-[method1] gdown fuzzy for 1Qwd7stFkMVq41InuQIvUrhXAGp9O1jGo
-method1 exception: TypeError("download() got an unexpected keyword argument 'fuzzy'")
-Traceback (most recent call last):
-  File "/home/runner/work/mocha-rom-relay/mocha-rom-relay/relay_download.py", line 12, in download_one
-    out = gdown.download(url=f"https://drive.google.com/file/d/{fid}/view?usp=sharing", output="downloads/", fuzzy=True)
-TypeError: download() got an unexpected keyword argument 'fuzzy'
-[method2] gdown uc?id= explicit downloads/OrangeFox-R12.0-25.11.26.img
-method2 exception: TypeError("download() got an unexpected keyword argument 'fuzzy'")
-Traceback (most recent call last):
-  File "/home/runner/work/mocha-rom-relay/mocha-rom-relay/relay_download.py", line 23, in download_one
-    out = gdown.download(url=f"https://drive.google.com/uc?id={fid}", output=dst_try, fuzzy=False)
-TypeError: download() got an unexpected keyword argument 'fuzzy'
-Traceback (most recent call last):
-  File "/home/runner/work/mocha-rom-relay/mocha-rom-relay/relay_download.py", line 45, in <module>
-    out = download_one(fid, fixed_name)
-  File "/home/runner/work/mocha-rom-relay/mocha-rom-relay/relay_download.py", line 30, in download_one
-    raise RuntimeError(f"All download methods failed for {fid}; out={out}")
-RuntimeError: All download methods failed for 1Qwd7stFkMVq41InuQIvUrhXAGp9O1jGo; out=None
-exit_code=1
+[method1] gdown 7.0.1 uc?id= -> downloads/OrangeFox-R12.0-25.11.26.img
+Downloading...
+From (original): https://drive.google.com/uc?id=1Qwd7stFkMVq41InuQIvUrhXAGp9O1jGo
+From (redirected): https://drive.usercontent.google.com/download?id=1Qwd7stFkMVq41InuQIvUrhXAGp9O1jGo&confirm=t&uuid=c0d795bd-e1e3-4698-8200-48ab9c42d5fa
+To: /home/runner/work/mocha-rom-relay/mocha-rom-relay/downloads/OrangeFox-R12.0-25.11.26.img
+  0%|          | 0.00/18.3M [00:00<?, ?B/s]  9%|▊         | 1.57M/18.3M [00:00<00:01, 14.4MB/s] 26%|██▌       | 4.72M/18.3M [00:00<00:00, 22.5MB/s] 72%|███████▏  | 13.1M/18.3M [00:00<00:00, 28.9MB/s]100%|██████████| 18.3M/18.3M [00:00<00:00, 35.5MB/s]
+gdown returned: downloads/OrangeFox-R12.0-25.11.26.img
+FILE: downloads/OrangeFox-R12.0-25.11.26.img size=18284544 sha256=3f7afe865d44ad0349025844e4e7410d6f49391b5faa001c88e4776d47633307
+[method1] gdown 7.0.1 uc?id= -> downloads/lineage-19.1-mocha-20261125.zip
+Downloading...
+From (original): https://drive.google.com/uc?id=1Hq_S9lPTwP74m-A7FMlaljicEEi66Btn
+From (redirected): https://drive.usercontent.google.com/download?id=1Hq_S9lPTwP74m-A7FMlaljicEEi66Btn&confirm=t&uuid=c9fc0137-8fc2-4b39-9e88-261f751ac0ba
+To: /home/runner/work/mocha-rom-relay/mocha-rom-relay/downloads/lineage-19.1-mocha-20261125.zip
+  0%|          | 0.00/544M [00:00<?, ?B/s]  0%|          | 1.57M/544M [00:00<00:36, 14.7MB/s]  1%|          | 4.72M/544M [00:00<00:36, 14.6MB/s]  3%|▎         | 15.2M/544M [00:00<00:19, 27.0MB/s]  5%|▍         | 25.7M/544M [00:00<00:16, 30.8MB/s]  7%|▋         | 36.2M/544M [00:01<00:15, 33.8MB/s]  9%|▉         | 48.8M/544M [00:01<00:12, 40.9MB/s] 10%|█         | 55.1M/544M [00:01<00:11, 44.4MB/s] 11%|█▏        | 61.3M/544M [00:01<00:11, 42.4MB/s] 12%|█▏        | 67.1M/544M [00:01<00:10, 44.5MB/s] 14%|█▎        | 73.9M/544M [00:01<00:10, 46.0MB/s] 15%|█▍        | 79.2M/544M [00:02<00:15, 29.5MB/s] 17%|█▋        | 92.8M/544M [00:02<00:11, 40.9MB/s] 18%|█▊        | 98.0M/544M [00:02<00:10, 42.2MB/s] 19%|█▉        | 105M/544M [00:02<00:13, 33.6MB/s]  22%|██▏       | 118M/544M [00:03<00:08, 48.3MB/s] 23%|██▎       | 125M/544M [00:03<00:09, 44.5MB/s] 25%|██▌       | 138M/544M [00:03<00:06, 60.5MB/s] 27%|██▋       | 146M/544M [00:03<00:07, 50.9MB/s] 29%|██▊       | 156M/544M [00:03<00:07, 54.2MB/s] 30%|██▉       | 163M/544M [00:03<00:07, 50.3MB/s] 32%|███▏      | 173M/544M [00:03<00:06, 59.5MB/s] 33%|███▎      | 181M/544M [00:04<00:05, 62.2MB/s] 35%|███▍      | 188M/544M [00:04<00:05, 64.3MB/s] 36%|███▌      | 196M/544M [00:04<00:09, 37.8MB/s] 38%|███▊      | 209M/544M [00:04<00:06, 52.9MB/s] 40%|███▉      | 217M/544M [00:04<00:06, 49.9MB/s] 41%|████      | 223M/544M [00:05<00:06, 52.1MB/s] 43%|████▎     | 233M/544M [00:05<00:05, 57.1MB/s] 44%|████▍     | 242M/544M [00:05<00:05, 58.8MB/s] 46%|████▌     | 250M/544M [00:05<00:05, 52.1MB/s] 48%|████▊     | 262M/544M [00:05<00:04, 65.1MB/s] 50%|████▉     | 269M/544M [00:05<00:05, 53.1MB/s] 52%|█████▏    | 282M/544M [00:06<00:07, 35.1MB/s] 53%|█████▎    | 288M/544M [00:06<00:06, 38.5MB/s] 55%|█████▍    | 297M/544M [00:06<00:05, 45.5MB/s] 57%|█████▋    | 310M/544M [00:06<00:03, 60.6MB/s] 58%|█████▊    | 318M/544M [00:06<00:04, 54.0MB/s] 60%|██████    | 328M/544M [00:07<00:03, 57.4MB/s] 62%|██████▏   | 335M/544M [00:07<00:03, 58.8MB/s] 63%|██████▎   | 343M/544M [00:07<00:03, 64.0MB/s] 65%|██████▍   | 353M/544M [00:07<00:02, 70.9MB/s] 66%|██████▋   | 361M/544M [00:07<00:02, 64.3MB/s] 68%|██████▊   | 368M/544M [00:07<00:02, 65.8MB/s] 69%|██████▉   | 376M/544M [00:07<00:02, 70.1MB/s] 71%|███████   | 386M/544M [00:07<00:02, 76.4MB/s] 72%|███████▏  | 394M/544M [00:07<00:01, 75.4MB/s] 74%|███████▍  | 402M/544M [00:08<00:02, 67.5MB/s] 77%|███████▋  | 417M/544M [00:08<00:01, 88.3MB/s] 78%|███████▊  | 427M/544M [00:08<00:02, 57.9MB/s] 81%|████████  | 438M/544M [00:08<00:01, 68.7MB/s] 84%|████████▎ | 455M/544M [00:08<00:01, 88.9MB/s] 86%|████████▌ | 466M/544M [00:08<00:00, 79.9MB/s] 89%|████████▊ | 482M/544M [00:08<00:00, 98.0MB/s] 91%|█████████ | 493M/544M [00:09<00:00, 94.2MB/s] 93%|█████████▎| 509M/544M [00:09<00:00, 108MB/s]  96%|█████████▌| 521M/544M [00:09<00:00, 111MB/s] 98%|█████████▊| 533M/544M [00:09<00:00, 87.9MB/s]100%|██████████| 544M/544M [00:09<00:00, 56.7MB/s]
+gdown returned: downloads/lineage-19.1-mocha-20261125.zip
+FILE: downloads/lineage-19.1-mocha-20261125.zip size=544253860 sha256=e0e5808cacef16849b68f652decf645cbaf98fbdbb5d765c3c30da58f3397ec0
+ALL_OK
+exit_code=0
