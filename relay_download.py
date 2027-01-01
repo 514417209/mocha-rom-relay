@@ -1,46 +1,51 @@
-import hashlib, json, os, zipfile, traceback, subprocess, sys
+import hashlib, json, os, zipfile, traceback
 import gdown
+import requests
 
 EXPECTED_RECOVERY_SHA256 = "3f7afe865d44ad0349025844e4e7410d6f49391b5faa001c88e4776d47633307"
 
+def download_via_requests(fid, dst):
+    sess = requests.Session()
+    sess.headers.update({"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"})
+    url = f"https://drive.usercontent.google.com/download?id={fid}&export=download&confirm=t"
+    r = sess.get(url, stream=True, timeout=120)
+    r.raise_for_status()
+    with open(dst, "wb") as f:
+        for chunk in r.iter_content(1024 * 1024):
+            if chunk:
+                f.write(chunk)
+    return dst
+
 def download_one(fid, fixed_name):
     os.makedirs("downloads", exist_ok=True)
-    # Method 1: gdown fuzzy
+    dst = os.path.join("downloads", fixed_name or f"{fid}.zip")
     out = None
+
     try:
-        print(f"[method1] gdown fuzzy for {fid}", flush=True)
-        out = gdown.download(url=f"https://drive.google.com/file/d/{fid}/view?usp=sharing", output="downloads/", fuzzy=True)
+        print(f"[method1] gdown {getattr(gdown, '__version__', '?')} uc?id= -> {dst}", flush=True)
+        out = gdown.download(url=f"https://drive.google.com/uc?id={fid}", output=dst, quiet=False)
         print("gdown returned:", out, flush=True)
     except Exception as e:
         print("method1 exception:", repr(e), flush=True)
         traceback.print_exc()
 
-    # Method 2: gdown uc?id= output explicit file
-    if not out or not os.path.isfile(out):
+    if not out or not os.path.isfile(out) or os.path.getsize(out) < 1024 * 1024:
         try:
-            dst_try = os.path.join("downloads", fixed_name or f"{fid}.bin")
-            print(f"[method2] gdown uc?id= explicit {dst_try}", flush=True)
-            out = gdown.download(url=f"https://drive.google.com/uc?id={fid}", output=dst_try, fuzzy=False)
-            print("gdown2 returned:", out, flush=True)
+            print(f"[method2] requests drive.usercontent -> {dst}", flush=True)
+            out = download_via_requests(fid, dst)
         except Exception as e:
             print("method2 exception:", repr(e), flush=True)
             traceback.print_exc()
 
     if not out or not os.path.isfile(out) or os.path.getsize(out) < 1024 * 1024:
         raise RuntimeError(f"All download methods failed for {fid}; out={out}")
-
-    if fixed_name:
-        dst = os.path.join("downloads", fixed_name)
-        if os.path.abspath(out) != os.path.abspath(dst):
-            os.replace(out, dst)
-        out = dst
     return out
 
 meta = []
 sums = []
 for fid, fixed_name in [
     ("1Qwd7stFkMVq41InuQIvUrhXAGp9O1jGo", "OrangeFox-R12.0-25.11.26.img"),
-    ("1Hq_S9lPTwP74m-A7FMlaljicEEi66Btn", None),
+    ("1Hq_S9lPTwP74m-A7FMlaljicEEi66Btn", "lineage-19.1-mocha-20261125.zip"),
 ]:
     out = download_one(fid, fixed_name)
     size = os.path.getsize(out)
@@ -52,7 +57,7 @@ for fid, fixed_name in [
     print(f"FILE: {out} size={size} sha256={digest}", flush=True)
     sums.append(f"{digest}  {os.path.basename(out)}")
 
-    if fixed_name:
+    if fixed_name == "OrangeFox-R12.0-25.11.26.img":
         if digest != EXPECTED_RECOVERY_SHA256:
             raise RuntimeError(f"Recovery SHA256 mismatch: got {digest}, expected {EXPECTED_RECOVERY_SHA256}")
         meta.append({"file": os.path.basename(out), "size": size, "sha256": digest, "sha256_matches_xda": True})

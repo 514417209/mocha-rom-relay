@@ -16,7 +16,7 @@ jobs:
         uses: actions/checkout@v4
       - name: Download and verify files
         run: |
-          python3 -m pip install -q gdown
+          python3 -m pip install -U -q gdown requests
           set +e
           python3 relay_download.py > relay.log 2>&1
           CODE=$?
