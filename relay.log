@@ -1,0 +1,19 @@
+[method1] gdown fuzzy for 1Qwd7stFkMVq41InuQIvUrhXAGp9O1jGo
+method1 exception: TypeError("download() got an unexpected keyword argument 'fuzzy'")
+Traceback (most recent call last):
+  File "/home/runner/work/mocha-rom-relay/mocha-rom-relay/relay_download.py", line 12, in download_one
+    out = gdown.download(url=f"https://drive.google.com/file/d/{fid}/view?usp=sharing", output="downloads/", fuzzy=True)
+TypeError: download() got an unexpected keyword argument 'fuzzy'
+[method2] gdown uc?id= explicit downloads/OrangeFox-R12.0-25.11.26.img
+method2 exception: TypeError("download() got an unexpected keyword argument 'fuzzy'")
+Traceback (most recent call last):
+  File "/home/runner/work/mocha-rom-relay/mocha-rom-relay/relay_download.py", line 23, in download_one
+    out = gdown.download(url=f"https://drive.google.com/uc?id={fid}", output=dst_try, fuzzy=False)
+TypeError: download() got an unexpected keyword argument 'fuzzy'
+Traceback (most recent call last):
+  File "/home/runner/work/mocha-rom-relay/mocha-rom-relay/relay_download.py", line 45, in <module>
+    out = download_one(fid, fixed_name)
+  File "/home/runner/work/mocha-rom-relay/mocha-rom-relay/relay_download.py", line 30, in download_one
+    raise RuntimeError(f"All download methods failed for {fid}; out={out}")
+RuntimeError: All download methods failed for 1Qwd7stFkMVq41InuQIvUrhXAGp9O1jGo; out=None
+exit_code=1
