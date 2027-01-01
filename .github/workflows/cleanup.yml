@@ -10,8 +10,22 @@ jobs:
   cleanup:
     runs-on: ubuntu-latest
     steps:
-      - name: Delete release v12l and tag
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Delete release and tag via API
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release delete v12l --yes --cleanup-tag || true
+          {
+            echo "=== delete release 506157590 ==="
+            gh api -X DELETE repos/514417209/mocha-rom-relay/releases/506157590 && echo REL_DELETED
+            echo "=== delete tag ref ==="
+            gh api -X DELETE repos/514417209/mocha-rom-relay/git/refs/tags/v12l && echo TAG_DELETED
+          } > cleanup.log 2>&1 || true
+          cat cleanup.log
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add cleanup.log
+          git commit -m "Log cleanup result" || true
+          git pull --rebase origin main
+          git push origin main
