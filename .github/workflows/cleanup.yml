@@ -1,0 +1,17 @@
+name: cleanup-mocha-relay
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'cleanup-trigger.txt'
+permissions:
+  contents: write
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Delete release v12l and tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete v12l --yes --cleanup-tag || true
